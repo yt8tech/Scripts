@@ -106,9 +106,9 @@ begin {
         exit 1
     }
 
-    # Ensure there is at least 64GB of free space on the system drive before continuing.
-    if ($osDrive.SizeRemaining -lt 64GB) {
-        Write-Host -Object "[Error] The current free space for the system drive '$env:SystemDrive' is $([math]::Round(($osDrive.SizeRemaining / 1GB),2)). There is not enough free space. You must have at least 64GB of free space."
+    # Ensure there is a reasonable amount of free space on the system drive before continuing.
+    if ($osDrive.SizeRemaining -lt ($MinimumFreeSpaceGB * 8GB)) {
+        Write-Host -Object "[Error] The current free space for the system drive '$env:SystemDrive' is $([math]::Round(($osDrive.SizeRemaining / 1GB),2)). There is not enough free space. You must have at least $MinimumFreeSpaceGB GB of free space."
         exit 1
     }
     
